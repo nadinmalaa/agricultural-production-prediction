@@ -1,8 +1,8 @@
 streamlit
 pandas
 numpy
+plotly
+joblib
 scikit-learn
 torch
 pytorch-tabnet
-joblib
-plotly

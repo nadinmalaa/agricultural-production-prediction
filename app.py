@@ -18,136 +18,226 @@ st.set_page_config(
 )
 
 # =========================
-# CUSTOM DARK GREEN THEME
+# CUSTOM LIGHT MODERN THEME (DEEP FOREST GREEN & GOLD ACCENT)
 # =========================
 
 st.markdown("""
 <style>
-    .stApp {
-    background-color: #111916;
-    color: #E5ECE7;
+/* ===== GLOBAL APP & TYPOGRAPHY ===== */
+.stApp {
+    background-color: #EBF1EC;
+    color: #1E293B;
     font-family: "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
+/* Tanpa !important pada color agar teks putih di dalam banner gelap tidak tertimpa */
 h1, h2, h3, h4 {
     font-family: "Segoe UI", Arial, sans-serif !important;
     font-weight: 700 !important;
     letter-spacing: -0.4px;
+    color: #0F2F21;
 }
 
 p, label, .stMarkdown {
     font-family: "Segoe UI", Arial, sans-serif;
     line-height: 1.7;
+    color: #334155;
 }
 
-    [data-testid="stSidebar"] {
-        background-color: #1A2420;
-        border-right: 1px solid #35483D;
-    }
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #DDE6DF;
+}
+::-webkit-scrollbar-thumb {
+    background: #7A9482;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #1B4332;
+}
 
-    [data-testid="stSidebar"] * {
-        color: #E5F3E9;
-    }
+/* ===== SIDEBAR (DEEP FOREST GREEN) ===== */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0F2F21 0%, #1B4332 100%) !important;
+    border-right: 1px solid #0B2218 !important;
+}
 
-    h1, h2, h3 {
-        color: #D8F3DC !important;
-    }
+[data-testid="stSidebar"] * {
+    color: #F1F5F2;
+}
 
-    p, label, .stMarkdown {
-        color: #D1DED5;
-    }
+[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 8px;
+}
 
-    [data-testid="stMetric"] {
-        background-color: #222E28;
-        border: 1px solid #35483D;
-        padding: 20px;
-        border-radius: 14px;
-    }
+[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
 
-    [data-testid="stMetricValue"] {
-        color: #75C995;
-    }
+[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
 
-    [data-testid="stMetricLabel"] {
-        color: #C5D8CA;
-    }
+[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background-color: rgba(217, 119, 6, 0.2);
+    border: 1px solid rgba(217, 119, 6, 0.5);
+    border-left: 4px solid #D97706;
+}
 
-    div.stButton > button,
-    div.stFormSubmitButton > button {
-        background-color: #3C8D62;
-        color: white;
-        border: none;
-        border-radius: 10px;
-        padding: 10px 20px;
-        font-weight: 600;
-    }
+[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
 
-    div.stButton > button:hover,
-    div.stFormSubmitButton > button:hover {
-        background-color: #2EA043;
-        color: white;
-        border: 1px solid #75C995;
-    }
+/* ===== METRICS, TABLES & DIVIDERS ===== */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #D2E0D5;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(15, 47, 33, 0.06);
+}
 
-    [data-testid="stDataFrame"] {
-        border: 1px solid #35483D;
-        border-radius: 12px;
-    }
+[data-testid="stMetricValue"] {
+    color: #0F2F21;
+}
 
-    hr {
-        border-color: #35483D;
-    }
+[data-testid="stMetricLabel"] {
+    color: #475569;
+}
 
-    #MainMenu {
-        visibility: hidden;
-    }
+[data-testid="stDataFrame"] {
+    border: 1px solid #D2E0D5;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(15, 47, 33, 0.05);
+}
 
-    footer {
-        visibility: hidden;
-    }
+hr {
+    border-color: #C7D7CB;
+}
 
-    /* Production Prediction Form */
+#MainMenu, footer {
+    visibility: hidden;
+}
 
+/* ===== BUTTONS & DOWNLOAD BUTTON ===== */
+div.stButton > button,
+div.stFormSubmitButton > button,
+div.stDownloadButton > button {
+    background-color: #1B4332 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #0F2F21 !important;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 8px rgba(15, 47, 33, 0.2);
+}
+
+div.stButton > button *,
+div.stFormSubmitButton > button *,
+div.stDownloadButton > button * {
+    color: #FFFFFF !important;
+}
+
+div.stButton > button:hover,
+div.stFormSubmitButton > button:hover,
+div.stDownloadButton > button:hover {
+    background-color: #D97706 !important;
+    border-color: #B45309 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+/* ===== PRODUCTION PREDICTION FORM & EXPANDER ===== */
 [data-testid="stForm"] {
-    background-color: #1A2420;
-    border: 1px solid #35483D;
+    background-color: #FFFFFF;
+    border: 1px solid #D2E0D5;
     border-radius: 16px;
-    padding: 25px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(15, 47, 33, 0.06);
 }
 
 [data-testid="stWidgetLabel"] p {
-    color: #D8F3DC !important;
+    color: #1E293B !important;
     font-weight: 500;
+    font-size: 14px;
 }
 
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div {
-    background-color: #20372B;
-    border-color: #426B50;
+    background-color: #FFFFFF !important;
+    border: 1px solid #9CB0A1 !important;
     border-radius: 8px;
+    color: #0F172A !important;
+    transition: border-color 0.2s ease;
+}
+
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="input"] > div:focus-within {
+    border-color: #1B4332 !important;
+    box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.15);
+}
+
+div[data-baseweb="input"] input {
+    color: #0F172A !important;
 }
 
 .stSlider [data-baseweb="slider"] {
-    color: #75C995;
+    color: #1B4332;
 }
 
-/* ===== AGRIVISION DASHBOARD REDESIGN ===== */
+[data-testid="stExpander"] {
+    background-color: #FFFFFF;
+    border: 1px solid #D2E0D5;
+    border-radius: 12px;
+}
 
+[data-testid="stExpander"] summary:hover {
+    color: #1B4332 !important;
+}
+
+/* ===== TABS (ACCENT EMAS SAAT AKTIF) ===== */
+button[data-baseweb="tab"] {
+    color: #475569 !important;
+    font-weight: 600 !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #0F2F21 !important;
+    border-bottom-color: #D97706 !important;
+}
+
+/* ===== HERO SECTION ===== */
 .hero-section {
     position: relative;
     overflow: hidden;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 310px;
+    min-height: 290px;
     padding: 42px 45px;
     border-radius: 22px;
     background:
-        radial-gradient(circle at 85% 20%, rgba(123,228,149,0.17), transparent 30%),
-        linear-gradient(120deg, #1A2420 0%, #1C3B2B 55%, #244B35 100%);
-    border: 1px solid rgba(123,228,149,0.22);
+        radial-gradient(circle at 88% 20%, rgba(217, 119, 6, 0.18), transparent 38%),
+        linear-gradient(135deg, #0F2F21 0%, #1B4332 65%, #2D6A4F 100%);
+    border: 1px solid #0F2F21;
+    border-bottom: 4px solid #D97706;
+    box-shadow: 0 10px 24px rgba(15, 47, 33, 0.18);
     margin-bottom: 32px;
 }
 
@@ -159,15 +249,15 @@ div[data-baseweb="input"] > div {
 
 .hero-label {
     display: inline-block;
-    color: #75C995;
+    color: #FCD34D;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .hero-title {
-    color: #E5F3E9;
+    color: #FFFFFF !important;
     font-size: 43px;
     line-height: 1.15;
     font-weight: 750;
@@ -175,7 +265,7 @@ div[data-baseweb="input"] > div {
 }
 
 .hero-description {
-    color: #B7CDBD;
+    color: #E2ECE5 !important;
     font-size: 15px;
     line-height: 1.8;
     max-width: 570px;
@@ -185,11 +275,11 @@ div[data-baseweb="input"] > div {
 .hero-visual {
     font-size: 105px;
     margin-left: 25px;
-    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.25));
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
 }
 
 .section-label {
-    color: #75C995;
+    color: #D97706;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -197,43 +287,44 @@ div[data-baseweb="input"] > div {
 }
 
 .section-heading {
-    color: #E5F3E9;
+    color: #0F2F21;
     font-size: 25px;
     font-weight: 700;
     margin: 0 0 10px 0;
 }
 
 .section-description {
-    color: #B8C5BD;
+    color: #475569;
     font-size: 14px;
     line-height: 1.7;
 }
 
 .stat-card {
-    background: linear-gradient(145deg, #222E28, #192B22);
-    border: 1px solid #35483D;
+    background: #FFFFFF;
+    border: 1px solid #D2E0D5;
     border-radius: 16px;
     padding: 23px;
     min-height: 125px;
+    box-shadow: 0 4px 12px rgba(15, 47, 33, 0.06);
     transition: all 0.25s ease;
 }
 
 .stat-card:hover {
-    background: linear-gradient(145deg, #234332, #1C3528);
-    border-color: #75C995;
-    transform: translateY(-4px);
+    border-color: #D97706;
+    box-shadow: 0 8px 20px rgba(15, 47, 33, 0.12);
+    transform: translateY(-3px);
 }
 
 .stat-label {
-    color: #B8C5BD;
+    color: #475569;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 1.2px;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
 .stat-value {
-    color: #75C995;
+    color: #0F2F21;
     font-size: 34px;
     font-weight: 750;
     margin: 0;
@@ -241,67 +332,53 @@ div[data-baseweb="input"] > div {
 }
 
 .stat-note {
-    color: #899990;
-    font-size: 11px;
+    color: #64748B;
+    font-size: 12px;
     margin-top: 9px;
 }
 
-/* Dataset Information Only */
+.dataset-card {
+    height: 160px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+}
 
 .dataset-card .stat-label {
-    color: #E5ECE7;
+    color: #334155;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.8px;
 }
 
 .dataset-card .stat-value {
-    color: #A7E8BC;
+    color: #1B4332;
     font-size: 36px;
     font-weight: 750;
 }
 
 .dataset-card .stat-note {
-    color: #B8C5BD;
+    color: #475569;
     font-size: 12px;
 }
 
 .status-line {
-    color: #75C995;
-    font-size: 12px;
+    color: #1B4332;
+    font-size: 13px;
+    font-weight: 600;
     margin-top: 20px;
     padding-left: 2px;
 }
 
-@media (max-width: 800px) {
-    .hero-section {
-        padding: 28px;
-    }
-
-    .hero-title {
-        font-size: 30px;
-    }
-
-    .hero-visual {
-        font-size: 65px;
-    }
-}
-
-.dashboard-section {
-    margin-top: 42px;
-    margin-bottom: 18px;
-}
-
 .dashboard-divider {
     border: none;
-    border-top: 1px solid rgba(123,228,149,0.16);
+    border-top: 1px solid #C7D7CB;
     margin: 35px 0;
 }
 
 /* ===== ABOUT PROJECT TYPOGRAPHY ===== */
-
 .about-heading {
-    color: #E5F3E9;
+    color: #0F2F21;
     font-size: 25px;
     font-weight: 700;
     letter-spacing: -0.5px;
@@ -309,23 +386,22 @@ div[data-baseweb="input"] > div {
 }
 
 .about-description {
-    color: #B8C5BD;
+    color: #334155;
     font-size: 14px;
     line-height: 1.8;
 }
 
-.about-metric-label {
-    color: #B8C5BD;
-    font-size: 13px;
-    margin-bottom: 12px;
+@media (max-width: 800px) {
+    .hero-section {
+        padding: 28px;
+    }
+    .hero-title {
+        font-size: 30px;
+    }
+    .hero-visual {
+        font-size: 65px;
+    }
 }
-
-.about-metric-value {
-    color: #75C995;
-    font-size: 30px;
-    font-weight: 700;
-}
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -385,7 +461,6 @@ OPTIONS = {
 class FNN(nn.Module):
     def __init__(self, input_size):
         super().__init__()
-
         self.network = nn.Sequential(
             nn.Linear(input_size, 128),
             nn.ReLU(),
@@ -408,28 +483,14 @@ class FNN(nn.Module):
 
 @st.cache_resource
 def load_models():
-    preprocessor = joblib.load(
-        "models/preprocessor.pkl"
-    )
+    preprocessor = joblib.load("models/preprocessor.pkl")
+    y_scaler = joblib.load("models/target_scaler.pkl")
 
-    y_scaler = joblib.load(
-        "models/target_scaler.pkl"
-    )
+    tabnet = TabNetRegressor(device_name=DEVICE)
+    tabnet.load_model("models/tabnet_model.zip")
 
-    tabnet = TabNetRegressor(
-        device_name=DEVICE
-    )
-
-    tabnet.load_model(
-        "models/tabnet_model.zip"
-    )
-
-    input_size = len(
-        preprocessor.get_feature_names_out()
-    )
-
+    input_size = len(preprocessor.get_feature_names_out())
     fnn = FNN(input_size)
-
     fnn.load_state_dict(
         torch.load(
             "models/fnn_model.pth",
@@ -437,7 +498,6 @@ def load_models():
             weights_only=True
         )
     )
-
     fnn.to(DEVICE)
     fnn.eval()
 
@@ -453,15 +513,61 @@ except Exception as e:
 
 
 # =========================
+# HELPER FUNCTIONS
+# =========================
+
+def create_comparison_chart(metric, values, axis_range=None):
+    fig = go.Figure()
+
+    fig.add_trace(go.Bar(
+        x=values,
+        y=["TabNet", "FNN"],
+        orientation="h",
+        marker=dict(
+            color=["#1B4332", "#9CB0A1"],
+            line=dict(width=0)
+        ),
+        text=[f"{value:.4f}" for value in values],
+        textposition="outside",
+        textfont=dict(color="#1E293B", size=13),
+        cliponaxis=False
+    ))
+
+    fig.update_layout(
+        height=300,
+        margin=dict(l=20, r=65, t=20, b=35),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="#FFFFFF",
+        font=dict(color="#0F2F21", family="Arial", size=13),
+        showlegend=False,
+        bargap=0.45,
+        xaxis=dict(
+            title=dict(text=metric, font=dict(color="#334155", size=13)),
+            range=axis_range,
+            gridcolor="#E2ECE5",
+            zerolinecolor="#9CB0A1",
+            tickfont=dict(color="#334155")
+        ),
+        yaxis=dict(
+            title="",
+            gridcolor="rgba(0,0,0,0)",
+            tickfont=dict(color="#0F2F21", size=13)
+        )
+    )
+
+    return fig
+
+
+# =========================
 # SIDEBAR
 # =========================
 
 st.sidebar.markdown("""
-<div style="padding: 10px 0 20px 0;">
-    <h2 style="color: #75C995; margin-bottom: 5px;">
+<div style="padding: 10px 0 16px 0;">
+    <h2 style="color: #FFFFFF; margin-bottom: 5px;">
         🌱 AgriVision AI
     </h2>
-    <p style="color: #B7CDBD; font-size: 12px;">
+    <p style="color: #CBD5E1; font-size: 12px; margin: 0;">
         Smart Agricultural Production Prediction
     </p>
 </div>
@@ -471,38 +577,49 @@ st.sidebar.markdown("---")
 
 page = st.sidebar.radio(
     "Navigation",
-    [
-        "Dashboard",
-        "Production Prediction",
-        "About Project"
-    ]
+    ["Dashboard", "Production Prediction", "About Project"]
+)
+
+st.sidebar.markdown("---")
+
+if models_loaded:
+    st.sidebar.markdown(
+        '<p style="font-size:12px; color:#86EFAC; font-weight:600; margin:0;">● Models Ready (TabNet & FNN)</p>',
+        unsafe_allow_html=True
+    )
+else:
+    st.sidebar.markdown(
+        '<p style="font-size:12px; color:#FCA5A5; font-weight:600; margin:0;">● Models Not Loaded</p>',
+        unsafe_allow_html=True
+    )
+
+st.sidebar.markdown(
+    f'<p style="font-size:11px; color:#94A3B8; margin-top:4px;">Device: {DEVICE.upper()}</p>',
+    unsafe_allow_html=True
 )
 
 # =========================
-# DASHBOARD
+# PAGE: DASHBOARD
 # =========================
 
 if page == "Dashboard":
-
-    # ===== HERO SECTION =====
-
+    # Hero Section
     st.markdown("""
     <div class="hero-section">
-    <div class="hero-content">
-    <div class="hero-label">AGRICULTURE INTELLIGENCE PLATFORM</div>
-    <h1 class="hero-title">Smarter Farming.<br>Better Production.</h1>
-    <p class="hero-description">
-    Platform berbasis machine learning untuk menganalisis dan
-    memprediksi hasil produksi pertanian melalui perbandingan
-    model TabNet dan Feedforward Neural Network.
-    </p>
-    </div>
-    <div class="hero-visual">🌾</div>
+        <div class="hero-content">
+            <div class="hero-label">AGRICULTURE INTELLIGENCE PLATFORM</div>
+            <h1 class="hero-title">Smarter Farming.<br>Better Production.</h1>
+            <p class="hero-description">
+                A machine learning platform for analyzing and 
+                predicting agricultural production by comparing 
+                TabNet and Feedforward Neural Network (FNN) models.
+            </p>
+        </div>
+        <div class="hero-visual">🌾</div>
     </div>
     """, unsafe_allow_html=True)
 
-    # ===== PROJECT STATISTICS =====
-
+    # Project Statistics
     st.markdown("""
     <div class="section-label">PROJECT AT A GLANCE</div>
     <div class="section-heading">Research Overview</div>
@@ -540,57 +657,32 @@ if page == "Dashboard":
         </div>
         """, unsafe_allow_html=True)
 
-    # ===== PROJECT STATUS =====
-
+    # Project Status
     if models_loaded:
         st.markdown("""
         <div class="status-line">
-            ● &nbsp; Both prediction models are loaded and ready.
+            ●   Both prediction models are loaded and ready.
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.error("Model belum berhasil dimuat.")
+        st.error("Models could not be loaded. Please check the models folder.")
         st.code(model_error)
 
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    # ===== MODEL EVALUATION =====
-
+    # Model Evaluation Table
     st.markdown("""
     <div class="dashboard-divider"></div>
     <div class="section-label">MODEL BENCHMARK</div>
     <div class="section-heading">Model Performance Evaluation</div>
     <div class="section-description">
-        Evaluating TabNet and Feedforward Neural Network
-        using the testing dataset.
+        Evaluating TabNet and Feedforward Neural Network using the testing dataset.
     </div>
     """, unsafe_allow_html=True)
 
-    evaluation = pd.DataFrame({
+    display_evaluation = pd.DataFrame({
         "Metric": ["MAE", "MSE", "RMSE", "R² Score"],
-        "TabNet": [
-            54.276432,
-            13436.378906,
-            115.915395,
-            0.977083
-        ],
-        "FNN": [
-            60.977734,
-            15511.768555,
-            124.546251,
-            0.973543
-        ]
+        "TabNet": ["54.28", "13,436.38", "115.92", "0.9771"],
+        "FNN": ["60.98", "15,511.77", "124.55", "0.9735"]
     })
-
-    display_evaluation = evaluation.copy()
-
-    display_evaluation["TabNet"] = [
-        "54.28", "13,436.38", "115.92", "0.9771"
-    ]
-
-    display_evaluation["FNN"] = [
-        "60.98", "15,511.77", "124.55", "0.9735"
-    ]
 
     styled_evaluation = (
         display_evaluation.style
@@ -598,22 +690,22 @@ if page == "Dashboard":
             {
                 "selector": "th",
                 "props": [
-                    ("background-color", "#222E28"),
-                    ("color", "#E5ECE7"),
+                    ("background-color", "#F1F5F2"),
+                    ("color", "#0F2F21"),
                     ("font-weight", "700"),
                     ("padding", "14px"),
                     ("text-align", "left"),
-                    ("border-bottom", "1px solid #35483D")
+                    ("border-bottom", "1px solid #D2E0D5")
                 ]
             },
             {
                 "selector": "td",
                 "props": [
-                    ("background-color", "#1A2420"),
-                    ("color", "#E5ECE7"),
+                    ("background-color", "#FFFFFF"),
+                    ("color", "#334155"),
                     ("padding", "14px"),
                     ("text-align", "left"),
-                    ("border-bottom", "1px solid #35483D")
+                    ("border-bottom", "1px solid #E2ECE5")
                 ]
             }
         ])
@@ -624,577 +716,463 @@ if page == "Dashboard":
 
     with col1:
         st.markdown("#### Evaluation Comparison")
-
-        st.dataframe(
-            styled_evaluation,
-            use_container_width=True,
-            hide_index=True
-        )
-
-        st.caption(
-            "Evaluation results obtained from the testing dataset."
-        )
+        st.dataframe(styled_evaluation, use_container_width=True, hide_index=True)
+        st.caption("Evaluation results obtained from the testing dataset.")
 
     with col2:
         st.markdown("#### Evaluation Guide")
-
         st.markdown("""
-        <div class="stat-card" style="min-height: 260px;">
+        <div class="stat-card" style="min-height: 235px;">
             <div class="stat-label">ERROR METRICS</div>
-            <p style="color:#E5ECE7;font-weight:600;">
-                MAE, MSE, and RMSE
-            </p>
-            <p style="color:#AAB9AF;font-size:13px;">
+            <p style="color:#0F2F21;font-weight:600;margin-bottom:4px;">MAE, MSE, and RMSE</p>
+            <p style="color:#64748B;font-size:13px;margin-top:0;">
                 Lower values indicate better prediction performance.
             </p>
-            <hr style="border-color:#35483D;margin:22px 0;">
+            <hr style="border-color:#E2ECE5;margin:18px 0;">
             <div class="stat-label">GOODNESS OF FIT</div>
-            <p style="color:#E5ECE7;font-weight:600;">
-                R² Score
-            </p>
-            <p style="color:#AAB9AF;font-size:13px;">
+            <p style="color:#0F2F21;font-weight:600;margin-bottom:4px;">R² Score</p>
+            <p style="color:#64748B;font-size:13px;margin-top:0;">
                 Values closer to 1 indicate a better model fit.
             </p>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("<div style='height:20px;'></div>", unsafe_allow_html=True)
-    
-    # =========================
-    # MODEL COMPARISON CHARTS
-    # =========================
+    # Model Comparison Charts
+    st.markdown("""
+    <div class="dashboard-divider"></div>
+    <div class="section-label">VISUAL COMPARISON</div>
+    <div class="section-heading">📊 Model Performance Comparison</div>
+    """, unsafe_allow_html=True)
 
-    st.header("📊 Model Performance Comparison")
+    tab_err, tab_r2, tab_best = st.tabs([
+        "📉 Error Metrics (MAE & RMSE)",
+        "📈 Accuracy (R² Score)",
+        "🏆 Best Performing Model"
+    ])
 
-    def create_comparison_chart(metric, values, axis_range=None):
+    with tab_err:
+        col1, col2 = st.columns(2, gap="large")
 
-        fig = go.Figure()
-
-        fig.add_trace(go.Bar(
-            x=values,
-            y=["TabNet", "FNN"],
-            orientation="h",
-            marker=dict(
-                color=["#75C995", "#B5CFC0"],
-                line=dict(
-                    color=["#75C995", "#B5CFC0"],
-                    width=0
-                )
-            ),
-            text=[f"{value:.4f}" for value in values],
-            textposition="outside",
-            textfont=dict(
-                color="#E5ECE7",
-                size=13
-            ),
-            cliponaxis=False
-        ))
-
-        fig.update_layout(
-            height=300,
-            margin=dict(l=20, r=65, t=20, b=35),
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="#1A2420",
-            font=dict(
-                color="#D1DED5",
-                family="Arial"
-            ),
-            showlegend=False,
-            bargap=0.45,
-            xaxis=dict(
-                title=metric,
-                range=axis_range,
-                gridcolor="#303D35",
-                zerolinecolor="#52675A"
-            ),
-            yaxis=dict(
-                title="",
-                gridcolor="rgba(0,0,0,0)"
+        with col1:
+            st.markdown("#### MAE Comparison")
+            st.plotly_chart(
+                create_comparison_chart("MAE", [54.276432, 60.977734], [0, 80]),
+                use_container_width=True
             )
-        )
 
-        return fig
+        with col2:
+            st.markdown("#### RMSE Comparison")
+            st.plotly_chart(
+                create_comparison_chart("RMSE", [115.915395, 124.546251], [0, 150]),
+                use_container_width=True
+            )
 
-    col1, col2 = st.columns(2)
-
-    with col1:
-        st.subheader("MAE Comparison")
-
-        mae_fig = create_comparison_chart(
-            "MAE",
-            [54.276432, 60.977734],
-            [0, 80]
-        )
-
+    with tab_r2:
+        st.markdown("#### R² Score Comparison")
         st.plotly_chart(
-            mae_fig,
+            create_comparison_chart("R² Score", [0.977083, 0.973543], [0, 1.05]),
             use_container_width=True
         )
 
-    with col2:
-        st.subheader("RMSE Comparison")
-
-        rmse_fig = create_comparison_chart(
-            "RMSE",
-            [115.915395, 124.546251],
-            [0, 150]
-        )
-
-        st.plotly_chart(
-            rmse_fig,
-            use_container_width=True
-        )
-
-    st.subheader("R² Score Comparison")
-
-    r2_fig = create_comparison_chart(
-        "R² Score",
-        [0.977083, 0.973543],
-        [0, 1.05]
-    )
-
-    st.plotly_chart(
-        r2_fig,
-        use_container_width=True
-    )
-
-    # Best Model
-    st.header("🏆 Model Performance Analysis")
-
-    st.success(
-        "TabNet menunjukkan performa terbaik berdasarkan "
-        "hasil evaluasi pada data testing."
-    )
-
-    st.write(
-        """
-        Berdasarkan hasil pengujian, TabNet memperoleh nilai
-        MAE, MSE, dan RMSE yang lebih rendah dibandingkan FNN.
-        Selain itu, TabNet memiliki R² Score sebesar 0.9771,
-        sedangkan FNN memperoleh 0.9735.
-
-        Hasil tersebut menunjukkan bahwa TabNet memberikan
-        performa prediksi yang lebih baik pada dataset ini.
-        """
-    )
-
+    with tab_best:
+        st.markdown("""
+        <div style="
+            background: #FFFBEB;
+            border: 1.5px solid #D97706;
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 8px;
+        ">
+            <div class="stat-label" style="color:#B45309;margin-bottom:8px;">
+                🏆 TOP MODEL ON TEST SET
+            </div>
+            <div style="color:#0F2F21;font-size:30px;font-weight:750;margin-bottom:12px;">
+                TabNet Regressor
+            </div>
+            <p style="color:#334155;font-size:14px;line-height:1.7;margin-bottom:14px;">
+                Based on the test set evaluation, TabNet achieved 
+                lower MAE, MSE, and RMSE compared to FNN.
+                Additionally, TabNet recorded a higher <b>R² Score of 
+                0.9771</b>, while FNN achieved <b>0.9735</b>.
+            </p>
+            <div style="color:#92400E;font-size:13px;font-weight:700;">
+                MAE -10.99%  •  RMSE -6.93%  •  R² +0.0036
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
 # =========================
-# PRODUCTION PREDICTION
+# PAGE: PRODUCTION PREDICTION
 # =========================
 
 elif page == "Production Prediction":
-
-    st.title("🌱 Production Prediction")
-
-    st.write(
-        "Masukkan karakteristik pertanian untuk "
-        "mendapatkan prediksi hasil produksi."
-    )
-
-    with st.form("prediction_form"):
-
-        st.subheader("1. Farm Information")
-
-        c1, c2 = st.columns(2)
-
-        with c1:
-            year = st.number_input(
-                "Year", 2020, 2050, 2025
-            )
-
-            region = st.selectbox(
-                "Region", OPTIONS["region"]
-            )
-
-            country = st.selectbox(
-                "Country", OPTIONS["country"],
-                index=13
-            )
-
-            crop = st.selectbox(
-                "Crop", OPTIONS["crop"]
-            )
-
-        with c2:
-            farm_size = st.number_input(
-                "Farm Size (hectares)",
-                min_value=0.01,
-                value=10.0
-            )
-
-            farm_type = st.selectbox(
-                "Farm Type", OPTIONS["farm_type"]
-            )
-
-            soil_type = st.selectbox(
-                "Soil Type", OPTIONS["soil_type"]
-            )
-
-            irrigation = st.selectbox(
-                "Irrigation Type", OPTIONS["irrigation_type"]
-            )
-
-        st.subheader("2. Agricultural Technology")
-
-        c1, c2 = st.columns(2)
-
-        with c1:
-            ai_system = st.selectbox(
-                "AI System Used", OPTIONS["ai_system_used"]
-            )
-
-            technology = st.selectbox(
-                "Technology Stack", OPTIONS["technology_stack"]
-            )
-
-            ai_score = st.slider(
-                "AI Adoption Score", 0.0, 1.0, 0.5
-            )
-
-            mechanization = st.slider(
-                "Mechanization Index", 0.0, 1.0, 0.5
-            )
-
-            iot = st.number_input(
-                "IoT Sensor Density per Ha",
-                min_value=0.0, value=5.0
-            )
-
-        with c2:
-            drone = st.number_input(
-                "Drone Usage Hours per Month",
-                min_value=0.0, value=10.0
-            )
-
-            satellite = st.slider(
-                "Satellite Monitoring Score",
-                0.0, 1.0, 0.5
-            )
-
-            temperature = st.number_input(
-                "Average Temperature (°C)",
-                value=25.0
-            )
-
-            rainfall = st.number_input(
-                "Annual Rainfall (mm)",
-                min_value=0.0, value=1000.0
-            )
-
-            soil_moisture = st.number_input(
-                "Soil Moisture (%)",
-                min_value=0.0, max_value=100.0,
-                value=50.0
-            )
-
-        st.subheader("3. Resources and Environmental Conditions")
-
-        c1, c2 = st.columns(2)
-
-        with c1:
-            fertilizer = st.number_input(
-                "Fertilizer (kg/ha)",
-                min_value=0.0, value=100.0
-            )
-
-            pesticide = st.number_input(
-                "Pesticide (litre/ha)",
-                min_value=0.0, value=2.0
-            )
-
-            water = st.number_input(
-                "Water Use (m³/ha)",
-                min_value=0.0, value=1000.0
-            )
-
-            climate = st.slider(
-                "Climate Stress Index",
-                0.0, 1.0, 0.3
-            )
-
-        with c2:
-            disease = st.slider(
-                "Disease Risk Score",
-                0.0, 1.0, 0.2
-            )
-
-            pest = st.slider(
-                "Pest Risk Score",
-                0.0, 1.0, 0.2
-            )
-
-            operational = st.number_input(
-                "Operational Cost (USD/ha)",
-                min_value=0.0, value=500.0
-            )
-
-            market = st.number_input(
-                "Market Price (USD/ton)",
-                min_value=0.0, value=300.0
-            )
-
-            carbon = st.number_input(
-                "Carbon Emission (kgCO2e/ha)",
-                min_value=0.0, value=100.0
-            )
-
-            sustainability = st.slider(
-                "Sustainability Score",
-                0.0, 1.0, 0.5
-            )
-
-        submitted = st.form_submit_button(
-            "Predict Production",
-            use_container_width=True
-        )
-
-    if submitted:
-
-        if not models_loaded:
-            st.error(
-                "Model belum berhasil dimuat. "
-                "Periksa folder models."
-            )
-
-        else:
-
-            input_data = pd.DataFrame([{
-                "year": year,
-                "region": region,
-                "country": country,
-                "crop": crop,
-                "farm_size_hectares": farm_size,
-                "farm_type": farm_type,
-                "soil_type": soil_type,
-                "irrigation_type": irrigation,
-                "ai_system_used": ai_system,
-                "technology_stack": technology,
-                "ai_adoption_score": ai_score,
-                "mechanization_index": mechanization,
-                "iot_sensor_density_per_ha": iot,
-                "drone_usage_hours_per_month": drone,
-                "satellite_monitoring_score": satellite,
-                "avg_temperature_c": temperature,
-                "annual_rainfall_mm": rainfall,
-                "soil_moisture_percent": soil_moisture,
-                "fertilizer_kg_per_ha": fertilizer,
-                "pesticide_litre_per_ha": pesticide,
-                "water_use_m3_per_ha": water,
-                "climate_stress_index": climate,
-                "disease_risk_score": disease,
-                "pest_risk_score": pest,
-                "operational_cost_usd_per_ha": operational,
-                "market_price_usd_per_ton": market,
-                "carbon_emission_kgco2e_per_ha": carbon,
-                "sustainability_score": sustainability
-            }])
-
-            try:
-                processed = preprocessor.transform(input_data)
-
-                if hasattr(processed, "toarray"):
-                    processed = processed.toarray()
-
-                processed = processed.astype(np.float32)
-
-                tabnet_scaled = tabnet.predict(processed)
-
-                tabnet_prediction = y_scaler.inverse_transform(
-                    tabnet_scaled.reshape(-1, 1)
-                )[0][0]
-
-                fnn_tensor = torch.tensor(
-                    processed,
-                    dtype=torch.float32,
-                    device=DEVICE
-                )
-
-                with torch.no_grad():
-                    fnn_scaled = fnn(fnn_tensor).cpu().numpy()
-
-                fnn_prediction = y_scaler.inverse_transform(
-                    fnn_scaled.reshape(-1, 1)
-                )[0][0]
-
-                
-                st.divider()
-
-                
-                st.markdown("## 📊 Prediction Results")
-                st.caption(
-                    "Comparison of predicted agricultural production "
-                    "from both deep learning models."
-                )
-
-                # Prediction Cards
-                c1, c2 = st.columns(2)
-
-                with c1:
-                    st.markdown(f"""
-                    <div style="
-                        background: linear-gradient(135deg, #222E28, #263D30);
-                        padding: 24px;
-                        border-radius: 16px;
-                        border: 1px solid #35483D;
-                        min-height: 125px;
-                    ">
-                        <p style="color:#B8C5BD;font-size:14px;">
-                            🌱 TABNET PREDICTION
-                        </p>
-                        <h2 style="color:#75C995;margin:0;">
-                            {tabnet_prediction:,.2f} tons
-                        </h2>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                with c2:
-                    st.markdown(f"""
-                    <div style="
-                        background: linear-gradient(135deg, #222E28, #263D30);
-                        padding: 24px;
-                        border-radius: 16px;
-                        border: 1px solid #35483D;
-                        min-height: 125px;
-                    ">
-                        <p style="color:#B8C5BD;font-size:14px;">
-                            🌾 FNN PREDICTION
-                        </p>
-                        <h2 style="color:#B8C5BD;margin:0;">
-                            {fnn_prediction:,.2f} tons
-                        </h2>
-                    </div>
-                    """, unsafe_allow_html=True)
-
-                # Prediction Difference
-                difference = abs(
-                    tabnet_prediction - fnn_prediction
-                )
-
-                st.markdown(f"""
-                <div style="
-                    background:#1A3025;
-                    border:1px solid #35483D;
-                    padding:16px 20px;
-                    border-radius:12px;
-                    margin-top:16px;
-                    margin-bottom:25px;
-                ">
-                    <span style="color:#B8C5BD;font-size:14px;">
-                        PREDICTION DIFFERENCE
-                    </span>
-                    <h3 style="color:#75C995;margin:5px 0 0 0;">
-                        {difference:,.2f} tons
-                    </h3>
-                </div>
-                """, unsafe_allow_html=True)
-
-                # Horizontal Prediction Chart
-                st.subheader("Model Prediction Comparison")
-
-                fig = go.Figure()
-
-                fig.add_trace(go.Bar(
-                    x=[
-                        tabnet_prediction,
-                        fnn_prediction
-                    ],
-                    y=["TabNet", "FNN"],
-                    orientation="h",
-                    marker=dict(
-                        color=["#75C995", "#B8C5BD"],
-                        line=dict(width=0)
-                    ),
-                    text=[
-                        f"{tabnet_prediction:,.2f} tons",
-                        f"{fnn_prediction:,.2f} tons"
-                    ],
-                    textposition="outside",
-                    textfont=dict(
-                        color="#E5ECE7",
-                        size=13
-                    ),
-                    cliponaxis=False
-                ))
-
-                fig.update_layout(
-                    height=300,
-                    margin=dict(l=20, r=100, t=20, b=45),
-                    paper_bgcolor="rgba(0,0,0,0)",
-                    plot_bgcolor="#1A2420",
-                    font=dict(
-                        color="#E5ECE7",
-                        family="Arial"
-                    ),
-                    showlegend=False,
-                    bargap=0.45,
-                    xaxis=dict(
-                        title="Predicted Production (tons)",
-                        rangemode="tozero",
-                        gridcolor="#35483D",
-                        zerolinecolor="#52675A"
-                    ),
-                    yaxis=dict(
-                        title="",
-                        autorange="reversed",
-                        gridcolor="rgba(0,0,0,0)"
-                    )
-                )
-
-                st.plotly_chart(
-                    fig,
-                    use_container_width=True
-                )
-
-            except Exception as e:
-                st.error(f"Prediction error: {e}")
-
-
-# =========================
-# ABOUT PROJECT
-# =========================
-
-
-elif page == "About Project":
-
     st.markdown("""
     <div style="
-        background: linear-gradient(135deg, #222E28, #244B35);
-        padding: 30px;
+        background: linear-gradient(135deg, #0F2F21 0%, #1B4332 100%);
+        padding: 28px 32px;
         border-radius: 18px;
-        border: 1px solid #35483D;
-        margin-bottom: 25px;
+        border-bottom: 4px solid #D97706;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 20px rgba(15, 47, 33, 0.14);
     ">
-        <h1 style="color: #D8F3DC;">
-            🌱 About AgriVision AI
-        </h1>
-        <p style="color: #B7CDBD; font-size: 16px;">
-            Understanding the research, dataset,
-            deep learning models, and evaluation results.
+        <div class="section-label" style="color:#FCD34D;">INTERACTIVE INFERENCE</div>
+        <h1 style="color: #FFFFFF; margin: 4px 0 8px 0;">🌱 Production Prediction</h1>
+        <p style="color: #E2ECE5; font-size: 15px; margin: 0;">
+            Predict crop production for a single farm manually or upload a CSV file
+            for batch predictions using TabNet and FNN.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
+    tab_single, tab_batch = st.tabs(["Single Prediction", "Batch Prediction (CSV)"])
+
+    # ------------------------------------------
+    # TAB 1: SINGLE PREDICTION
+    # ------------------------------------------
+    with tab_single:
+        with st.form("prediction_form"):
+            st.subheader("1. Farm Information")
+            c1, c2 = st.columns(2, gap="large")
+
+            with c1:
+                year = st.number_input("Year", 2020, 2050, 2025)
+                region = st.selectbox("Region", OPTIONS["region"])
+                country = st.selectbox("Country", OPTIONS["country"], index=13)
+                crop = st.selectbox("Crop", OPTIONS["crop"])
+
+            with c2:
+                farm_size = st.number_input("Farm Size (hectares)", min_value=0.01, value=10.0)
+                farm_type = st.selectbox("Farm Type", OPTIONS["farm_type"])
+                soil_type = st.selectbox("Soil Type", OPTIONS["soil_type"])
+                irrigation = st.selectbox("Irrigation Type", OPTIONS["irrigation_type"])
+
+            st.markdown("<hr>", unsafe_allow_html=True)
+            st.subheader("2. Agricultural Technology & Weather")
+            c1, c2 = st.columns(2, gap="large")
+
+            with c1:
+                ai_system = st.selectbox("AI System Used", OPTIONS["ai_system_used"])
+                technology = st.selectbox("Technology Stack", OPTIONS["technology_stack"])
+                ai_score = st.slider("AI Adoption Score", 0.0, 1.0, 0.5)
+                mechanization = st.slider("Mechanization Index", 0.0, 1.0, 0.5)
+                iot = st.number_input("IoT Sensor Density per Ha", min_value=0.0, value=5.0)
+
+            with c2:
+                drone = st.number_input("Drone Usage Hours per Month", min_value=0.0, value=10.0)
+                satellite = st.slider("Satellite Monitoring Score", 0.0, 1.0, 0.5)
+                temperature = st.number_input("Average Temperature (°C)", value=25.0)
+                rainfall = st.number_input("Annual Rainfall (mm)", min_value=0.0, value=1000.0)
+                soil_moisture = st.number_input("Soil Moisture (%)", min_value=0.0, max_value=100.0, value=50.0)
+
+            st.markdown("<hr>", unsafe_allow_html=True)
+            st.subheader("3. Resources & Environmental Conditions")
+            c1, c2 = st.columns(2, gap="large")
+
+            with c1:
+                fertilizer = st.number_input("Fertilizer (kg/ha)", min_value=0.0, value=100.0)
+                pesticide = st.number_input("Pesticide (litre/ha)", min_value=0.0, value=2.0)
+                water = st.number_input("Water Use (m³/ha)", min_value=0.0, value=1000.0)
+                climate = st.slider("Climate Stress Index", 0.0, 1.0, 0.3)
+
+            with c2:
+                disease = st.slider("Disease Risk Score", 0.0, 1.0, 0.2)
+                pest = st.slider("Pest Risk Score", 0.0, 1.0, 0.2)
+                operational = st.number_input("Operational Cost (USD/ha)", min_value=0.0, value=500.0)
+                market = st.number_input("Market Price (USD/ton)", min_value=0.0, value=300.0)
+                carbon = st.number_input("Carbon Emission (kgCO2e/ha)", min_value=0.0, value=100.0)
+                sustainability = st.slider("Sustainability Score", 0.0, 1.0, 0.5)
+
+            submitted = st.form_submit_button("Predict Production", use_container_width=True)
+
+        if submitted:
+            if not models_loaded:
+                st.error("Model belum berhasil dimuat. Periksa folder models.")
+            else:
+                input_data = pd.DataFrame([{
+                    "year": year,
+                    "region": region,
+                    "country": country,
+                    "crop": crop,
+                    "farm_size_hectares": farm_size,
+                    "farm_type": farm_type,
+                    "soil_type": soil_type,
+                    "irrigation_type": irrigation,
+                    "ai_system_used": ai_system,
+                    "technology_stack": technology,
+                    "ai_adoption_score": ai_score,
+                    "mechanization_index": mechanization,
+                    "iot_sensor_density_per_ha": iot,
+                    "drone_usage_hours_per_month": drone,
+                    "satellite_monitoring_score": satellite,
+                    "avg_temperature_c": temperature,
+                    "annual_rainfall_mm": rainfall,
+                    "soil_moisture_percent": soil_moisture,
+                    "fertilizer_kg_per_ha": fertilizer,
+                    "pesticide_litre_per_ha": pesticide,
+                    "water_use_m3_per_ha": water,
+                    "climate_stress_index": climate,
+                    "disease_risk_score": disease,
+                    "pest_risk_score": pest,
+                    "operational_cost_usd_per_ha": operational,
+                    "market_price_usd_per_ton": market,
+                    "carbon_emission_kgco2e_per_ha": carbon,
+                    "sustainability_score": sustainability
+                }])
+
+                try:
+                    processed = preprocessor.transform(input_data)
+                    if hasattr(processed, "toarray"):
+                        processed = processed.toarray()
+                    processed = processed.astype(np.float32)
+
+                    tabnet_scaled = tabnet.predict(processed)
+                    tabnet_prediction = float(
+                        y_scaler.inverse_transform(tabnet_scaled.reshape(-1, 1))[0][0]
+                    )
+
+                    fnn_tensor = torch.tensor(processed, dtype=torch.float32, device=DEVICE)
+                    with torch.no_grad():
+                        fnn_scaled = fnn(fnn_tensor).cpu().numpy()
+                    fnn_prediction = float(
+                        y_scaler.inverse_transform(fnn_scaled.reshape(-1, 1))[0][0]
+                    )
+
+                    difference = abs(tabnet_prediction - fnn_prediction)
+                    avg_prediction = (tabnet_prediction + fnn_prediction) / 2
+                    pct_diff = (difference / avg_prediction * 100) if avg_prediction != 0 else 0.0
+
+                    st.divider()
+                    st.markdown('<div class="section-label">INFERENCE OUTPUT</div>', unsafe_allow_html=True)
+                    st.markdown('<div class="section-heading">📊 Prediction Results</div>', unsafe_allow_html=True)
+                    st.caption("Comparison of predicted agricultural production from both deep learning models.")
+
+                    c1, c2 = st.columns(2, gap="large")
+
+                    with c1:
+                        st.markdown(f"""
+                        <div style="
+                            background: #FFFBEB;
+                            padding: 24px;
+                            border-radius: 16px;
+                            border: 1.5px solid #D97706;
+                            min-height: 130px;
+                        ">
+                            <p style="color:#B45309;font-size:12px;font-weight:700;letter-spacing:1.2px;margin-bottom:8px;">
+                                🌱 TABNET PREDICTION (BEST MODEL)
+                            </p>
+                            <h2 style="color:#0F2F21;margin:0;font-size:34px;">
+                                {tabnet_prediction:,.2f} tons
+                            </h2>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                    with c2:
+                        st.markdown(f"""
+                        <div style="
+                            background: #FFFFFF;
+                            padding: 24px;
+                            border-radius: 16px;
+                            border: 1px solid #D2E0D5;
+                            min-height: 130px;
+                        ">
+                            <p style="color:#64748B;font-size:12px;font-weight:700;letter-spacing:1.2px;margin-bottom:8px;">
+                                🌾 FNN PREDICTION
+                            </p>
+                            <h2 style="color:#0F2F21;margin:0;font-size:34px;">
+                                {fnn_prediction:,.2f} tons
+                            </h2>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                    st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
+
+                    m1, m2 = st.columns(2, gap="large")
+                    with m1:
+                        st.markdown(f"""
+                        <div style="
+                            background:#FFFFFF;
+                            border:1px solid #D2E0D5;
+                            padding:16px 20px;
+                            border-radius:12px;
+                        ">
+                            <span style="color:#64748B;font-size:12px;letter-spacing:1px;">
+                                AVERAGE PREDICTION
+                            </span>
+                            <h3 style="color:#1B4332;margin:5px 0 0 0;">
+                                {avg_prediction:,.2f} tons
+                            </h3>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                    with m2:
+                        st.markdown(f"""
+                        <div style="
+                            background:#FFFFFF;
+                            border:1px solid #D2E0D5;
+                            padding:16px 20px;
+                            border-radius:12px;
+                        ">
+                            <span style="color:#64748B;font-size:12px;letter-spacing:1px;">
+                                MODEL DIFFERENCE
+                            </span>
+                            <h3 style="color:#0F2F21;margin:5px 0 0 0;">
+                                {difference:,.2f} tons ({pct_diff:.2f}%)
+                            </h3>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                    st.markdown("<div style='height:20px;'></div>", unsafe_allow_html=True)
+
+                    st.subheader("Model Prediction Comparison")
+
+                    fig = go.Figure()
+                    fig.add_trace(go.Bar(
+                        x=[tabnet_prediction, fnn_prediction],
+                        y=["TabNet", "FNN"],
+                        orientation="h",
+                        marker=dict(color=["#1B4332", "#9CB0A1"], line=dict(width=0)),
+                        text=[f"{tabnet_prediction:,.2f} tons", f"{fnn_prediction:,.2f} tons"],
+                        textposition="outside",
+                        textfont=dict(color="#1E293B", size=13),
+                        cliponaxis=False
+                    ))
+
+                    fig.update_layout(
+                        height=280,
+                        margin=dict(l=20, r=110, t=20, b=45),
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        plot_bgcolor="#FFFFFF",
+                        font=dict(color="#0F2F21", family="Arial"),
+                        showlegend=False,
+                        bargap=0.45,
+                        xaxis=dict(
+                            title="Predicted Production (tons)",
+                            rangemode="tozero",
+                            gridcolor="#E2ECE5",
+                            zerolinecolor="#9CB0A1"
+                        ),
+                        yaxis=dict(
+                            title="",
+                            autorange="reversed",
+                            gridcolor="rgba(0,0,0,0)"
+                        )
+                    )
+
+                    st.plotly_chart(fig, use_container_width=True)
+
+                    with st.expander("View Submitted Input Parameters"):
+                        st.dataframe(input_data.T.rename(columns={0: "Value"}), use_container_width=True)
+
+                    export_df = input_data.copy()
+                    export_df["tabnet_prediction_tons"] = round(tabnet_prediction, 2)
+                    export_df["fnn_prediction_tons"] = round(fnn_prediction, 2)
+                    export_df["average_prediction_tons"] = round(avg_prediction, 2)
+                    export_df["difference_tons"] = round(difference, 2)
+
+                    st.download_button(
+                        label="⬇️ Download Prediction Results (CSV)",
+                        data=export_df.to_csv(index=False).encode("utf-8"),
+                        file_name="agrivision_prediction_result.csv",
+                        mime="text/csv",
+                        use_container_width=True
+                    )
+
+                except Exception as e:
+                    st.error(f"Prediction error: {e}")
+
+    # ------------------------------------------
+    # TAB 2: BATCH PREDICTION (CSV)
+    # ------------------------------------------
+    with tab_batch:
+        st.markdown("#### Upload Dataset CSV for Batch Prediction")
+        st.write(
+            "Upload a CSV file containing the required 28 input features to generate "
+            "TabNet and FNN predictions for multiple records at once."
+        )
+
+        uploaded_file = st.file_uploader("Upload CSV File", type=["csv"])
+
+        if uploaded_file is not None:
+            try:
+                batch_df = pd.read_csv(uploaded_file)
+                st.success(f"Loaded {len(batch_df):,} records successfully.")
+                with st.expander("Preview Uploaded Data"):
+                    st.dataframe(batch_df.head(10), use_container_width=True)
+
+                if st.button("Run Batch Prediction", use_container_width=True):
+                    if not models_loaded:
+                        st.error("Model belum berhasil dimuat. Periksa folder models.")
+                    else:
+                        with st.spinner("Running predictions using TabNet & FNN..."):
+                            processed_batch = preprocessor.transform(batch_df)
+                            if hasattr(processed_batch, "toarray"):
+                                processed_batch = processed_batch.toarray()
+                            processed_batch = processed_batch.astype(np.float32)
+
+                            tb_scaled = tabnet.predict(processed_batch)
+                            tb_preds = y_scaler.inverse_transform(tb_scaled.reshape(-1, 1)).flatten()
+
+                            fnn_tensor = torch.tensor(processed_batch, dtype=torch.float32, device=DEVICE)
+                            with torch.no_grad():
+                                fnn_scaled = fnn(fnn_tensor).cpu().numpy()
+                            fnn_preds = y_scaler.inverse_transform(fnn_scaled.reshape(-1, 1)).flatten()
+
+                            result_df = batch_df.copy()
+                            result_df["tabnet_prediction_tons"] = np.round(tb_preds, 2)
+                            result_df["fnn_prediction_tons"] = np.round(fnn_preds, 2)
+                            result_df["average_prediction_tons"] = np.round((tb_preds + fnn_preds) / 2, 2)
+
+                        st.success("Batch prediction completed successfully!")
+                        st.dataframe(result_df.head(20), use_container_width=True)
+
+                        st.download_button(
+                            label="⬇️ Download Batch Prediction Results (CSV)",
+                            data=result_df.to_csv(index=False).encode("utf-8"),
+                            file_name="agrivision_batch_predictions.csv",
+                            mime="text/csv",
+                            use_container_width=True
+                        )
+            except Exception as e:
+                st.error(f"Batch prediction error: {e}")
+
+# =========================
+# PAGE: ABOUT PROJECT
+# =========================
+
+elif page == "About Project":
+    st.markdown("""
+    <div style="
+        background: linear-gradient(135deg, #0F2F21 0%, #1B4332 100%);
+        padding: 30px 34px;
+        border-radius: 18px;
+        border-bottom: 4px solid #D97706;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 20px rgba(15, 47, 33, 0.14);
+    ">
+        <div class="section-label" style="color:#FCD34D;">PROJECT DOCUMENTATION</div>
+        <h1 style="color: #FFFFFF; margin: 4px 0 8px 0;">
+            🌱 About AgriVision AI
+        </h1>
+        <p style="color: #E2ECE5; font-size: 15px; margin: 0;">
+            Understanding the research, dataset, deep learning models, and evaluation results.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Research Objective
+    st.markdown('<div class="about-heading">🎯 Research Objective</div>', unsafe_allow_html=True)
+    st.write(
+        "This research aims to compare the performance of "
+        "TabNet and Feedforward Neural Network (FNN) models "
+        "in predicting agricultural crop production based on "
+        "farm characteristics, agricultural technology, and"
+        "environmental conditions."
+    )
 
     st.divider()
 
-    # Research Objective
-    st.markdown("""
-    <div class="about-heading">🎯 Research Objective</div>
-    """, unsafe_allow_html=True)
-
-    st.write(
-        "Penelitian ini bertujuan membandingkan performa "
-        "model TabNet dan Feedforward Neural Network (FNN) "
-        "dalam memprediksi hasil produksi pertanian "
-        "berdasarkan karakteristik lahan, teknologi "
-        "pertanian, dan kondisi lingkungan."
-    )
-
     # Dataset Information
-    st.markdown("""
-    <div class="about-heading">📊 Dataset Information</div>
-    """, unsafe_allow_html=True)
+    st.markdown('<div class="about-heading">📊 Dataset Information</div>', unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
@@ -1220,15 +1198,13 @@ elif page == "About Project":
         st.markdown("""
         <div class="stat-card dataset-card">
             <div class="stat-label">PREDICTION TARGET</div>
-            <div class="stat-value" style="font-size:25px;">
-                production_tons
-            </div>
+            <div class="stat-value" style="font-size:25px;">production_tons</div>
             <div class="stat-note">Target variable</div>
         </div>
         """, unsafe_allow_html=True)
 
+    st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
     st.markdown("**Dataset Source:**")
-
     st.markdown(
         "[AI-Powered Agriculture: The Future of Crop Production]"
         "(https://www.kaggle.com/datasets/abdulmaliklodhra/"
@@ -1237,30 +1213,28 @@ elif page == "About Project":
 
     st.divider()
 
-    
     # Models
-    st.markdown("""
-    <div class="about-heading">🤖 Deep Learning Models</div>
-    """, unsafe_allow_html=True)
+    st.markdown('<div class="about-heading">🤖 Deep Learning Models</div>', unsafe_allow_html=True)
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns(2, gap="large")
 
     with col1:
         st.markdown("""
         <div style="
-            background: linear-gradient(135deg, #222E28, #203D2D);
+            background: #FFFFFF;
             padding: 25px;
             border-radius: 15px;
-            border: 1px solid #35483D;
+            border: 1px solid #D2E0D5;
+            box-shadow: 0 4px 12px rgba(15, 47, 33, 0.06);
             min-height: 180px;
         ">
-            <h3 style="color: #75C995;">🌿 TabNet</h3>
-            <p style="color: #D1DED5;">
-                Model deep learning untuk data tabular
-                yang menggunakan mekanisme attention
-                untuk memilih fitur yang relevan.
+            <h3 style="color: #0F2F21; margin-top: 0;">🌿 TabNet</h3>
+            <p style="color: #334155;">
+                A deep learning model for tabular data that uses a
+                sequential attention mechanism to select the most 
+                relevant features.
             </p>
-            <p style="color: #75C995;">
+            <p style="color: #D97706; margin-bottom: 0;">
                 <b>Architecture:</b> Attention-based
             </p>
         </div>
@@ -1269,47 +1243,35 @@ elif page == "About Project":
     with col2:
         st.markdown("""
         <div style="
-            background: linear-gradient(135deg, #222E28, #203D2D);
+            background: #FFFFFF;
             padding: 25px;
             border-radius: 15px;
-            border: 1px solid #35483D;
+            border: 1px solid #D2E0D5;
+            box-shadow: 0 4px 12px rgba(15, 47, 33, 0.06);
             min-height: 180px;
         ">
-            <h3 style="color: #75C995;">🧠 Feedforward Neural Network</h3>
-            <p style="color: #D1DED5;">
-                Model neural network yang memproses data
-                melalui beberapa fully connected layers
-                untuk mempelajari pola hubungan antarfitur.
+            <h3 style="color: #0F2F21; margin-top: 0;">🧠 Feedforward Neural Network</h3>
+            <p style="color: #334155;">
+                A neural network model that processes data through 
+                multiple fully connected layers to learn complex 
+                relationships between features.
             </p>
-            <p style="color: #75C995;">
+            <p style="color: #1B4332; margin-bottom: 0;">
                 <b>Architecture:</b> Fully Connected Layers
             </p>
         </div>
         """, unsafe_allow_html=True)
 
-
     st.divider()
 
     # Model Evaluation
-    st.markdown("""
-    <div class="about-heading">📈 Model Performance Evaluation</div>
-    """, unsafe_allow_html=True)
+    st.markdown('<div class="about-heading">📈 Model Performance Evaluation</div>', unsafe_allow_html=True)
 
     comparison = pd.DataFrame({
-    "Metric": ["MAE", "MSE", "RMSE", "R² Score"],
-    "TabNet": [
-        "54.2764",
-        "13,436.3789",
-        "115.9154",
-        "0.9771"
-    ],
-    "FNN": [
-        "60.9777",
-        "15,511.7686",
-        "124.5463",
-        "0.9735"
-    ]
-})
+        "Metric": ["MAE", "MSE", "RMSE", "R² Score"],
+        "TabNet": ["54.2764", "13,436.3789", "115.9154", "0.9771"],
+        "FNN": ["60.9777", "15,511.7686", "124.5463", "0.9735"]
+    })
 
     styled_comparison = (
         comparison.style
@@ -1318,18 +1280,21 @@ elif page == "About Project":
                 "selector": "th",
                 "props": [
                     ("text-align", "left !important"),
-                    ("background-color", "#1A2420"),
-                    ("color", "#E5ECE7"),
-                    ("padding", "12px")
+                    ("background-color", "#F1F5F2"),
+                    ("color", "#0F2F21"),
+                    ("font-weight", "700"),
+                    ("padding", "12px"),
+                    ("border-bottom", "1px solid #D2E0D5")
                 ]
             },
             {
                 "selector": "td",
                 "props": [
                     ("text-align", "left !important"),
-                    ("background-color", "#111916"),
-                    ("color", "#E5ECE7"),
-                    ("padding", "12px")
+                    ("background-color", "#FFFFFF"),
+                    ("color", "#334155"),
+                    ("padding", "12px"),
+                    ("border-bottom", "1px solid #E2ECE5")
                 ]
             }
         ])
@@ -1338,41 +1303,36 @@ elif page == "About Project":
 
     st.dataframe(
         styled_comparison,
-            use_container_width=True,
-            hide_index=True
+        use_container_width=True,
+        hide_index=True
     )
 
-    st.caption(
-        "Evaluation results obtained from the testing dataset."
-    )
+    st.caption("Evaluation results obtained from the testing dataset.")
 
     st.divider()
 
-    
     # Conclusion
     st.markdown("""
     <div style="
-        background: linear-gradient(135deg, #222E28, #244B35);
+        background: #FFFBEB;
         padding: 25px;
         border-radius: 16px;
-        border: 1px solid #35483D;
+        border: 1.5px solid #D97706;
+        box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
     ">
-        <h3 style="color: #75C995;">
+        <h3 style="color: #B45309; margin-top: 0;">
             🏆 Research Conclusion
         </h3>
-        <p style="color: #E5F3E9; line-height: 1.8;">
-            Berdasarkan hasil evaluasi, TabNet menunjukkan
-            performa yang lebih baik dibandingkan Feedforward
-            Neural Network. TabNet menghasilkan nilai MAE,
-            MSE, dan RMSE yang lebih rendah serta R² Score
-            yang lebih tinggi.
+        <p style="color: #1E293B; line-height: 1.8;">
+            Based on the evaluation results, TabNet outperforms 
+            the Feedforward Neural Network across all metrics. 
+            TabNet achieves lower MAE, MSE, and RMSE values, 
+            along with a higher R² Score.
         </p>
-        <p style="color: #75C995;">
+        <p style="color: #92400E; margin-bottom: 0;">
             <b>Best Performing Model: TabNet</b>
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.caption(
-        "Target prediction: production_tons (tons)"
-    )
+    st.caption("Target prediction: production_tons (tons)")
