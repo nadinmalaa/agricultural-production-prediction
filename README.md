@@ -41,6 +41,7 @@
 - [Acknowledgments](#-acknowledgments)
 - [License](#-license)
 - [Contact](#-contact)
+- [Quick Stats](#-quick-stats)
 
 ---
 
@@ -290,12 +291,44 @@ agricultural-production-prediction/
 
 ## 🛠️ Technologies Used
 
-- **Programming Language:** Python
-- **Deep Learning & Machine Learning:** PyTorch, `pytorch-tabnet`, Scikit-learn
-- **Data Processing:** Pandas, NumPy
-- **Visualization:** Matplotlib, Seaborn, Plotly
-- **Web Framework & Deployment:** Streamlit, Streamlit Community Cloud
-- **Development Tools:** Jupyter Notebook, Visual Studio Code, Git & GitHub
+**Programming & Data Processing**  
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+
+**Machine Learning & Deep Learning**  
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![TabNet](https://img.shields.io/badge/PyTorch--TabNet-1B4332?style=for-the-badge&logo=pytorch&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+
+**Visualization & Web Deployment**  
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=python&logoColor=white)
+![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+
+**Tools & Version Control**  
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+---
+
+## 📈 Future Improvements
+
+1. **Integrasi Data Real-Time:** Menghubungkan model dengan sensor IoT atau API cuaca untuk prediksi produksi yang lebih dinamis.
+2. **Hyperparameter Tuning Lanjutan:** Eksplorasi optimasi lebih lanjut (seperti Optuna) pada TabNet dan FNN untuk menekan nilai error lebih rendah lagi.
+3. **Interpretabilitas Model:** Menambahkan visualisasi *feature importance* lokal dari *attention mask* TabNet agar pengguna tahu faktor lahan mana yang paling memengaruhi prediksi.
+4. **Perluasan Model:** Menambahkan pembanding model berbasis *gradient boosting* (seperti XGBoost atau LightGBM) sebagai *baseline* tambahan.
+
+---
+
+## 📚 References
+
+- **Dataset:** Abdul Malik Lodhra. *AI-Powered Agriculture: The Future of Crop Production*. Kaggle. [Dataset Page](https://www.kaggle.com/datasets/abdulmaliklodhra/ai-powered-agriculture-the-future-crop-production)
+- **Model Architecture:** Arik, S. Ö., & Pfister, T. (2021). *TabNet: Attentive Interpretable Tabular Learning*. Proceedings of the AAAI Conference on Artificial Intelligence. [Paper](https://arxiv.org/abs/1908.07442)
+- **Dokumentasi Tools:** [PyTorch](https://pytorch.org/docs/stable/index.html) · [PyTorch-TabNet](https://github.com/dreamquark-ai/tabnet) · [Scikit-learn](https://scikit-learn.org/stable/) · [Streamlit](https://docs.streamlit.io/)
 
 ---
 
@@ -326,6 +359,35 @@ Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https:/
 
 ## 📞 Contact
 
-* **GitHub:** [@nadinmalaa](https://github.com/nadinmalaa)
-* **Repository:** [agricultural-production-prediction](https://github.com/nadinmalaa/agricultural-production-prediction)
-* **Live Demo:** [agrivision-ai-nadin.streamlit.app](https://agrivision-ai-nadin.streamlit.app/)
+### Project Links
+
+- **Repository:** [AgriVision AI on GitHub](https://github.com/nadinmalaa/agricultural-production-prediction)
+- **Dataset:** [AI-Powered Agriculture on Kaggle](https://www.kaggle.com/datasets/abdulmaliklodhra/ai-powered-agriculture-the-future-crop-production)
+- **Live Demo:** [AgriVision AI on Streamlit Cloud](https://agrivision-ai-nadin.streamlit.app/)
+- **Developer:** Nadin Mala Aprilia — [GitHub](https://github.com/nadinmalaa)
+
+<div align="center">
+  <p>⭐ <strong>Star this repository if you found it helpful!</strong></p>
+  <p>Made for the Machine Learning Final Project (UAP) — Universitas Muhammadiyah Malang.</p>
+</div>
+
+---
+
+## 📊 Quick Stats
+
+| Metric | Value |
+| :--- | :--- |
+| **Best R² Score** | `0.9771` (TabNet Regressor) |
+| **Lowest MAE** | `54.2764` tons (TabNet Regressor) |
+| **Lowest MSE** | `13,436.3789` (TabNet Regressor) |
+| **Lowest RMSE** | `115.9154` tons (TabNet Regressor) |
+| **Models Trained** | 2 (TabNet & FNN) |
+| **Input Features** | 28 features |
+| **Total Dataset Records** | 75,000 rows |
+| **Target Variable** | `production_tons` |
+
+---
+
+<div align="center">
+  <sub>Last Updated: December 2026</sub>
+</div>
