@@ -1172,7 +1172,7 @@ elif page == "About Project":
         "This research aims to compare the performance of "
         "TabNet and Feedforward Neural Network (FNN) models "
         "in predicting agricultural crop production based on "
-        "farm characteristics, agricultural technology, and"
+        "farm characteristics, agricultural technology, and "
         "environmental conditions."
     )
 
