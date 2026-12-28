@@ -208,7 +208,7 @@ Berdasarkan hasil pengujian, **TabNet Regressor** mengungguli **Feedforward Neur
 
 1. **Clone repositori ini**
 ```bash
-git clone [https://github.com/nadinmalaa/agricultural-production-prediction.git](https://github.com/nadinmalaa/agricultural-production-prediction.git)
+git clone https://github.com/nadinmalaa/agricultural-production-prediction.git
 cd agricultural-production-prediction
 
 ```
@@ -290,6 +290,13 @@ agricultural-production-prediction/
 
 ## 🛠️ Technologies Used
 
+- **Programming Language:** Python
+- **Deep Learning & Machine Learning:** PyTorch, `pytorch-tabnet`, Scikit-learn
+- **Data Processing:** Pandas, NumPy
+- **Visualization:** Matplotlib, Seaborn, Plotly
+- **Web Framework & Deployment:** Streamlit, Streamlit Community Cloud
+- **Development Tools:** Jupyter Notebook, Visual Studio Code, Git & GitHub
+
 ---
 
 ## 👩‍💻 Contributors
@@ -320,5 +327,5 @@ Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https:/
 ## 📞 Contact
 
 * **GitHub:** [@nadinmalaa](https://github.com/nadinmalaa)
-* **Repository:** [agricultural-production-prediction](https://www.google.com/search?q=https://github.com/nadinmalaa/agricultural-production-prediction)
+* **Repository:** [agricultural-production-prediction](https://github.com/nadinmalaa/agricultural-production-prediction)
 * **Live Demo:** [agrivision-ai-nadin.streamlit.app](https://agrivision-ai-nadin.streamlit.app/)
