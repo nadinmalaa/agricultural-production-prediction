@@ -72,6 +72,12 @@ p, label, .stMarkdown {
     color: #F1F5F2;
 }
 
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    color: #CBD5E1 !important;
+    font-size: 12px !important;
+    letter-spacing: 1px;
+}
+
 [data-testid="stSidebar"] div[role="radiogroup"] {
     gap: 8px;
 }
@@ -91,9 +97,9 @@ p, label, .stMarkdown {
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
-    background-color: rgba(217, 119, 6, 0.2);
-    border: 1px solid rgba(217, 119, 6, 0.5);
-    border-left: 4px solid #D97706;
+    background-color: rgba(217, 119, 6, 0.30);
+    border: 1px solid rgba(252, 211, 77, 0.7);
+    border-left: 5px solid #F59E0B;
 }
 
 [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {
