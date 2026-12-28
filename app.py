@@ -887,7 +887,7 @@ elif page == "Production Prediction":
 
         if submitted:
             if not models_loaded:
-                st.error("Model belum berhasil dimuat. Periksa folder models.")
+                st.error("Models could not be loaded. Please check the models folder.")
             else:
                 input_data = pd.DataFrame([{
                     "year": year,
