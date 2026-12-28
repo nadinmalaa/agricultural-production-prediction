@@ -313,7 +313,7 @@ agricultural-production-prediction/
 
 ## 📝 License
 
-Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https://www.google.com/search?q=LICENSE) untuk detail selengkapnya.
+Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https://github.com/nadinmalaa/agricultural-production-prediction/blob/main/LICENSE) untuk detail selengkapnya.
 
 ---
 
