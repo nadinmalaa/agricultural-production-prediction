@@ -376,8 +376,8 @@ Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https:/
 ---
 
 <div align="center">
-  <p>⭐ <strong>Star this repository if you found it helpful!</strong></p>
-  <p>Made for the Machine Learning Final Project (UAP) — Universitas Muhammadiyah Malang.</p>
+  <p>⭐ <strong>Beri bintang pada repositori ini jika bermanfaat!</strong></p>
+  <p>Dibuat untuk Ujian Akhir Praktikum (UAP) Machine Learning — Universitas Muhammadiyah Malang.</p>
 </div>
 
 ---
