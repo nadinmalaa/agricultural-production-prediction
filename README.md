@@ -1,80 +1,316 @@
-# 🌾 AgriVision AI — Prediksi Produksi Pertanian
+# 🌾 AgriVision AI
+### Deep Learning-Based Agricultural Production Prediction & Comparative Analytics Platform
 
-**AgriVision AI** adalah aplikasi web *deep learning* interaktif berbasis **Streamlit** untuk memprediksi hasil produksi pertanian (`production_tons`) berdasarkan karakteristik lahan, teknologi pertanian cerdas (*smart farming*), cuaca, dan kondisi lingkungan. Proyek ini membandingkan dua arsitektur *deep learning* untuk regresi data tabular: **TabNet Regressor** dan **Feedforward Neural Network (FNN)**.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://agrivision-ai-nadin.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![TabNet](https://img.shields.io/badge/TabNet-Tabular%20DL-success)](https://github.com/dreamquark-ai/tabnet)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Kaggle](https://img.shields.io/badge/Kaggle-Smart%20Agriculture-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/abdulmaliklodhra/ai-powered-agriculture-the-future-crop-production)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
----
+<div align="center">
+  <img src="https://img.shields.io/badge/Best%20R%C2%B2%20Score-0.9771-brightgreen" alt="Best R2 Score">
+  <img src="https://img.shields.io/badge/Models-2-blue" alt="Two models">
+  <img src="https://img.shields.io/badge/Features-28-purple" alt="28 input features">
+  <img src="https://img.shields.io/badge/Dataset-75%2C000%20Rows-8B5CF6" alt="75,000 rows">
+</div>
 
-## 1. Gambaran Umum & Tujuan Penelitian
-
-Pertanian modern semakin bergantung pada pengambilan keputusan berbasis data untuk mengoptimalkan hasil panen, efisiensi sumber daya, dan keberlanjutan. Tujuan utama penelitian ini adalah **membandingkan performa prediksi antara model TabNet dan Feedforward Neural Network (FNN)** dalam mengestimasi volume produksi pertanian di berbagai wilayah, jenis tanaman, dan praktik pertanian.
-
-### Fitur Utama Aplikasi
-- **Dashboard Interaktif:** Ringkasan proyek, tabel metrik evaluasi model, grafik perbandingan Plotly interaktif (MAE, RMSE, dan R² Score), serta sorotan model terbaik.
-- **Prediksi Tunggal (*Single Prediction*):** Formulir input manual untuk 28 fitur pertanian dengan hasil prediksi instan dari kedua model, nilai rata-rata, selisih antarmodel, serta tombol unduh hasil ke CSV.
-- **Prediksi Massal (*Batch Prediction CSV*):** Unggah file CSV berisi 28 fitur yang diperlukan untuk menjalankan prediksi sekaligus dengan TabNet dan FNN, pratinjau hasil, dan unduh output CSV.
-- **Dokumentasi Proyek (*About Project*):** Penjelasan lengkap tujuan penelitian, informasi dataset, arsitektur model, hasil evaluasi, dan kesimpulan.
-
----
-
-## 2. Deskripsi Dataset
-
-- **Sumber Dataset:** [AI-Powered Agriculture: The Future of Crop Production](https://www.kaggle.com/datasets/abdulmaliklodhra/ai-powered-agriculture-the-future-crop-production) (Kaggle)
-- **Jumlah Data:** 75.000 baris data pertanian
-- **Fitur Input:** 28 fitur asli
-  - **Informasi Lahan:** `year`, `region`, `country`, `crop`, `farm_size_hectares`, `farm_type`, `soil_type`, `irrigation_type`
-  - **Teknologi & Cuaca:** `ai_system_used`, `technology_stack`, `ai_adoption_score`, `mechanization_index`, `iot_sensor_density_per_ha`, `drone_usage_hours_per_month`, `satellite_monitoring_score`, `avg_temperature_c`, `annual_rainfall_mm`, `soil_moisture_percent`
-  - **Sumber Daya & Lingkungan:** `fertilizer_kg_per_ha`, `pesticide_litre_per_ha`, `water_use_m3_per_ha`, `climate_stress_index`, `disease_risk_score`, `pest_risk_score`, `operational_cost_usd_per_ha`, `market_price_usd_per_ton`, `carbon_emission_kgco2e_per_ha`, `sustainability_score`
-- **Target Prediksi:** `production_tons` (numerik kontinu, dalam satuan ton)
+<div align="center">
+  <h3>Data-driven agriculture for smarter, sustainable yields.</h3>
+  <p>Analyze · Predict · Optimize</p>
+</div>
 
 ---
 
-## 3. Metodologi & Model Deep Learning
+## 📋 Table of Contents
 
-Sebelum proses pelatihan, fitur input diproses menggunakan *pipeline* `scikit-learn` yang telah disimpan (`models/preprocessor.pkl`), dan variabel target diskalakan dengan `models/target_scaler.pkl`. Saat inferensi, hasil prediksi dikembalikan ke skala aslinya (ton).
-
-### Model 1: TabNet Regressor (`pytorch-tabnet`)
-- Arsitektur *deep learning* berbasis *attention* yang dirancang khusus untuk data tabular.
-- Menggunakan mekanisme *sequential attention* untuk memilih fitur paling relevan pada setiap tahap keputusan, sehingga memberikan akurasi tinggi dan interpretabilitas yang baik.
-
-### Model 2: Feedforward Neural Network (PyTorch)
-- Model *multi-layer perceptron* (MLP) berbasis PyTorch dengan susunan *fully connected layers*:
-  - `Linear(input_size → 128)` → `ReLU` → `Dropout(0.2)`
-  - `Linear(128 → 64)` → `ReLU` → `Dropout(0.2)`
-  - `Linear(64 → 32)` → `ReLU`
-  - `Linear(32 → 1)`
+- [Overview](#-overview)
+- [Dataset](#-dataset)
+- [Data Preprocessing](#-data-preprocessing)
+- [Models Architecture](#-models-architecture)
+- [Results & Performance Comparison](#-results--performance-comparison)
+- [Exploratory Data Analysis (EDA)](#-exploratory-data-analysis-eda)
+- [Key Features](#-key-features)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Live Demo](#-live-demo)
+- [Project Structure](#-project-structure)
+- [Technologies Used](#-technologies-used)
+- [Contributors](#-contributors)
+- [Acknowledgments](#-acknowledgments)
+- [License](#-license)
+- [Contact](#-contact)
 
 ---
 
-## 4. Hasil Evaluasi & Kesimpulan
+## 🎯 Overview
 
-Perbandingan performa kedua model pada data *testing*:
+**AgriVision AI** adalah aplikasi web *deep learning* interaktif berbasis **Streamlit** untuk memprediksi volume produksi pertanian (`production_tons`) berdasarkan karakteristik lahan, teknologi pertanian cerdas (*smart farming*), kondisi cuaca, serta faktor lingkungan. Proyek ini membandingkan kinerja dua arsitektur *deep learning* untuk regresi data tabular: **TabNet Regressor** dan **Feedforward Neural Network (FNN)**.
 
-| Metrik | TabNet Regressor | FNN (PyTorch) | Model Terbaik |
-| :--- | :---: | :---: | :---: |
-| **MAE** | **54.2764** | 60.9777 | TabNet |
+### 🎓 Academic Context
+
+- **Developer:** Nadin Mala Aprilia
+- **Student ID (NIM):** 202510370110134
+- **Course:** Machine Learning
+- **Institution:** Universitas Muhammadiyah Malang
+- **Project Type:** Final Practical Examination (UAP)
+
+### Latar Belakang & Tujuan Pengembangan
+Pertanian modern semakin bergantung pada pengambilan keputusan berbasis data untuk mengoptimalkan hasil panen, efisiensi sumber daya, dan keberlanjutan. Estimasi produksi pertanian melibatkan banyak variabel yang saling berinteraksi secara kompleks—mulai dari luas lahan, jenis tanaman, cuaca, hingga tingkat adopsi teknologi AI dan IoT.
+
+**Tujuan utama proyek ini adalah:**
+- Membangun sistem prediksi produksi pertanian berbasis *deep learning* yang mudah diakses melalui antarmuka web.
+- Membandingkan performa **TabNet Regressor** dan **Feedforward Neural Network (FNN)** dalam memodelkan data tabular pertanian berskala besar.
+- Menyediakan fitur prediksi tunggal (*single prediction*) maupun massal (*batch prediction CSV*) yang siap digunakan.
+
+---
+
+## 📊 Dataset
+
+| Attribute | Description |
+| :--- | :--- |
+| **Dataset** | AI-Powered Agriculture: The Future of Crop Production |
+| **Source** | [Kaggle — AI-Powered Agriculture](https://www.kaggle.com/datasets/abdulmaliklodhra/ai-powered-agriculture-the-future-crop-production) |
+| **Total Records** | 75,000 baris data pertanian |
+| **Input Features** | 28 fitur asli (numerik & kategorikal) |
+| **Target Variable** | `production_tons` (numerik kontinu, dalam satuan ton) |
+| **Task Type** | Tabular Regression |
+
+### Deskripsi Fitur Input (28 Fitur)
+- **Informasi Lahan (8 fitur):** `year`, `region`, `country`, `crop`, `farm_size_hectares`, `farm_type`, `soil_type`, `irrigation_type`
+- **Teknologi & Cuaca (10 fitur):** `ai_system_used`, `technology_stack`, `ai_adoption_score`, `mechanization_index`, `iot_sensor_density_per_ha`, `drone_usage_hours_per_month`, `satellite_monitoring_score`, `avg_temperature_c`, `annual_rainfall_mm`, `soil_moisture_percent`
+- **Sumber Daya & Lingkungan (10 fitur):** `fertilizer_kg_per_ha`, `pesticide_litre_per_ha`, `water_use_m3_per_ha`, `climate_stress_index`, `disease_risk_score`, `pest_risk_score`, `operational_cost_usd_per_ha`, `market_price_usd_per_ton`, `carbon_emission_kgco2e_per_ha`, `sustainability_score`
+
+---
+
+## ⚙️ Data Preprocessing
+
+```text
+Kaggle Agricultural Dataset (75,000 rows, 28 features)
+    ↓
+Exploratory Data Analysis (EDA)
+    ↓
+Feature Preprocessing Pipeline (models/preprocessor.pkl)
+    ↓
+Target Scaling (models/target_scaler.pkl)
+    ↓
+Model Training & Evaluation (TabNet vs FNN)
+    ↓
+Inverse Transform Predictions → Production (Tons)
+
+```
+
+Seluruh transformasi fitur dan penskalaan target disimpan dalam `models/preprocessor.pkl` dan `models/target_scaler.pkl` agar proses inferensi di aplikasi web tetap konsisten dengan tahap pelatihan.
+
+---
+
+## 🏗️ Models Architecture
+
+### 1️⃣ TabNet Regressor (`pytorch-tabnet`)
+
+* Arsitektur *deep learning* berbasis *attention* yang dirancang khusus untuk data tabular.
+* Menggunakan mekanisme *sequential attention* untuk memilih fitur paling relevan pada setiap tahap keputusan sehingga menghasilkan akurasi tinggi dan interpretabilitas yang baik.
+* **Kinerja:** Menghasilkan tingkat kesalahan terendah (MAE **54.2764** ton; RMSE **115.9154** ton) dan kemampuan penjelasan variansi tertinggi (R² **0.9771**).
+
+### 2️⃣ Feedforward Neural Network (PyTorch)
+
+Model *multi-layer perceptron* (MLP) berbasis PyTorch dengan arsitektur *fully connected layers*:
+
+```text
+Input (preprocessed features)
+    ↓
+Linear(input_size → 128) → ReLU → Dropout(0.2)
+    ↓
+Linear(128 → 64) → ReLU → Dropout(0.2)
+    ↓
+Linear(64 → 32) → ReLU
+    ↓
+Linear(32 → 1)  → Predicted Production (scaled)
+
+```
+
+* **Kinerja:** Memberikan performa yang sangat kompetitif dan stabil (R² **0.9735**), namun memiliki tingkat kesalahan sedikit lebih tinggi dibandingkan TabNet (MAE **60.9777** ton; RMSE **124.5463** ton).
+
+---
+
+## 📈 Results & Performance Comparison
+
+### 🏆 Tabel Perbandingan Metrik Evaluasi
+
+| Metric | TabNet Regressor | FNN (PyTorch) | Best Model |
+| --- | --- | --- | --- |
+| **MAE** (tons) | **54.2764** | 60.9777 | TabNet |
 | **MSE** | **13,436.3789** | 15,511.7686 | TabNet |
-| **RMSE** | **115.9154** | 124.5463 | TabNet |
+| **RMSE** (tons) | **115.9154** | 124.5463 | TabNet |
 | **R² Score** | **0.9771** | 0.9735 | TabNet |
 
-### Kesimpulan
-Berdasarkan hasil evaluasi, **TabNet Regressor** mengungguli **Feedforward Neural Network (FNN)** pada seluruh metrik pengujian—dengan nilai **MAE (54,28 vs 60,98)** yang lebih rendah, **RMSE (115,92 vs 124,55)** yang lebih rendah, serta **R² Score (0,9771 vs 0,9735)** yang lebih tinggi. Oleh karena itu, TabNet dipilih sebagai model dengan performa terbaik untuk memprediksi produksi pertanian pada proyek ini.
+```text
+R² Score Comparison:
+TabNet Regressor  ████████████████████████████████████████  0.9771
+FNN (PyTorch)     ███████████████████████████████████████   0.9735
+
+```
+
+### 📊 Visualisasi Evaluasi Model
+
+| Actual vs Predicted | MAE & RMSE Comparison |
+| --- | --- |
+|  |  |
+
+### 💡 Analisis & Kesimpulan
+
+Berdasarkan hasil pengujian, **TabNet Regressor** mengungguli **Feedforward Neural Network (FNN)** pada seluruh metrik evaluasi—dengan nilai **MAE (54,28 vs 60,98)** yang lebih rendah, **RMSE (115,92 vs 124,55)** yang lebih rendah, serta **R² Score (0,9771 vs 0,9735)** yang lebih tinggi. Oleh karena itu, **TabNet Regressor** dipilih sebagai model terbaik untuk memprediksi volume produksi pertanian pada proyek ini.
 
 ---
 
-## 5. Struktur Proyek, Instalasi & Deployment
+## 🔍 Exploratory Data Analysis (EDA)
 
-### Struktur Proyek
+| Production Distribution | Crop Distribution |
+| --- | --- |
+|  |  |
+
+| Average Production by Crop | Farm Size vs Production |
+| --- | --- |
+|  |  |
+
+---
+
+## 🎨 Key Features
+
+* **📊 Dashboard Interaktif:** Ringkasan proyek, tabel metrik evaluasi model, grafik perbandingan Plotly interaktif (MAE, RMSE, dan R² Score), serta sorotan model terbaik.
+* **🔮 Prediksi Tunggal (*Single Prediction*):** Formulir input manual untuk 28 fitur pertanian dengan hasil prediksi instan dari kedua model, rata-rata prediksi, selisih antarmodel, dan tombol unduh CSV.
+* **📁 Prediksi Massal (*Batch Prediction CSV*):** Unggah file CSV berisi 28 fitur yang diperlukan untuk menjalankan prediksi sekaligus dengan TabNet dan FNN, pratinjau hasil, dan unduh output CSV.
+* **ℹ️ Dokumentasi Proyek (*About Project*):** Penjelasan lengkap tujuan penelitian, informasi dataset, arsitektur model, hasil evaluasi, dan kesimpulan.
+
+---
+
+## 🚀 Installation
+
+### Prerequisites
+
+* Python 3.10+
+* Git & pip
+
+### Step-by-Step Setup
+
+1. **Clone repositori ini**
+```bash
+git clone [https://github.com/nadinmalaa/agricultural-production-prediction.git](https://github.com/nadinmalaa/agricultural-production-prediction.git)
+cd agricultural-production-prediction
+
+```
+
+
+2. **Buat dan aktifkan *virtual environment* (disarankan)**
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
+
+```
+
+
+3. **Instal seluruh dependensi**
+```bash
+pip install -r requirements.txt
+
+```
+
+
+4. **Jalankan aplikasi Streamlit**
+```bash
+streamlit run app.py
+
+```
+
+
+5. Aplikasi akan terbuka secara otomatis di browser pada alamat `http://localhost:8501`.
+
+---
+
+## 💻 Usage
+
+1. Buka aplikasi web **AgriVision AI** secara lokal atau melalui tautan live demo.
+2. Pilih menu **Dashboard** untuk meninjau metrik dan perbandingan model secara interaktif.
+3. Pilih **Single Prediction** untuk memasukkan 28 parameter lahan secara manual dan mendapatkan estimasi produksi dalam satuan ton.
+4. Pilih **Batch Prediction** untuk mengunggah file CSV berisi banyak data pertanian sekaligus dan mengunduh hasil prediksinya.
+
+---
+
+## 🌐 Live Demo
+
+**Public Demo:** [AgriVision AI — Streamlit App](https://agrivision-ai-nadin.streamlit.app/)
+
+---
+
+## 📁 Project Structure
+
 ```text
 agricultural-production-prediction/
-├── .streamlit/
 ├── models/
-│   ├── preprocessor.pkl
-│   ├── target_scaler.pkl
-│   ├── tabnet_model.zip
-│   └── fnn_model.pth
+│   ├── fnn_model.pth               # Trained PyTorch FNN model
+│   ├── preprocessor.pkl            # Saved feature preprocessing pipeline
+│   ├── tabnet_model.zip            # Trained TabNet Regressor model
+│   └── target_scaler.pkl           # Saved target scaler
 ├── notebooks/
+│   └── agrivision_training.ipynb   # Data exploration, training & evaluation notebook
 ├── results/
-├── app.py
-├── requirements.txt
+│   ├── actual_vs_predicted.png
+│   ├── agricultural_production_distribution.png
+│   ├── avg_production_by_crop.png
+│   ├── correlation_heatmap.png
+│   ├── crop_distribution.png
+│   ├── farm_size_vs_production.png
+│   ├── mae_rmse_comparison.png
+│   └── r2_score_comparison.png
 ├── .gitignore
-└── README.md
+├── app.py                          # Main Streamlit web application
+├── LICENSE                         # MIT License
+├── README.md                       # Project documentation
+└── requirements.txt                # Python dependencies
+
+```
+
+---
+
+## 🛠️ Technologies Used
+
+---
+
+## 👩‍💻 Contributors
+
+**Nadin Mala Aprilia** — Machine Learning & Web Application Developer
+
+* **NIM:** 202510370110134
+* **Institution:** Universitas Muhammadiyah Malang
+* **Course:** Machine Learning (UAP)
+* **GitHub:** [@nadinmalaa](https://github.com/nadinmalaa)
+
+---
+
+## 🙏 Acknowledgments
+
+* Penyedia dataset *AI-Powered Agriculture: The Future of Crop Production* di Kaggle.
+* PyTorch, `pytorch-tabnet`, Scikit-learn, dan Streamlit atas *framework* *open-source* yang digunakan.
+* Mata kuliah Machine Learning serta Laboratorium Informatika, **Universitas Muhammadiyah Malang**.
+
+---
+
+## 📝 License
+
+Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https://www.google.com/search?q=LICENSE) untuk detail selengkapnya.
+
+---
+
+## 📞 Contact
+
+* **GitHub:** [@nadinmalaa](https://github.com/nadinmalaa)
+* **Repository:** [agricultural-production-prediction](https://www.google.com/search?q=https://github.com/nadinmalaa/agricultural-production-prediction)
+* **Live Demo:** [agrivision-ai-nadin.streamlit.app](https://agrivision-ai-nadin.streamlit.app/)
+
+```
+
+```

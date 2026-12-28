@@ -402,6 +402,7 @@ button[data-baseweb="tab"][aria-selected="true"] {
         font-size: 65px;
     }
 }
+
 </style>
 """, unsafe_allow_html=True)
 
