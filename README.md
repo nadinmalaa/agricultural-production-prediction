@@ -154,9 +154,14 @@ FNN (PyTorch)     ████████████████████�
 
 ### 📊 Visualisasi Evaluasi Model
 
-| Actual vs Predicted | MAE & RMSE Comparison |
-| --- | --- |
-|  |  |
+#### Actual vs Predicted
+![Actual vs Predicted](./results/actual_vs_predicted.png)
+
+#### MAE & RMSE Comparison
+![MAE & RMSE Comparison](./results/mae_rmse_comparison.png)
+
+#### R² Score Comparison
+![R2 Score Comparison](./results/r2_score_comparison.png)
 
 ### 💡 Analisis & Kesimpulan
 
@@ -166,13 +171,20 @@ Berdasarkan hasil pengujian, **TabNet Regressor** mengungguli **Feedforward Neur
 
 ## 🔍 Exploratory Data Analysis (EDA)
 
-| Production Distribution | Crop Distribution |
-| --- | --- |
-|  |  |
+#### Production Distribution
+![Production Distribution](./results/agricultural_production_distribution.png)
 
-| Average Production by Crop | Farm Size vs Production |
-| --- | --- |
-|  |  |
+#### Crop Distribution
+![Crop Distribution](./results/crop_distribution.png)
+
+#### Average Production by Crop
+![Average Production by Crop](./results/avg_production_by_crop.png)
+
+#### Farm Size vs Production
+![Farm Size vs Production](./results/farm_size_vs_production.png)
+
+#### Correlation Heatmap
+![Correlation Heatmap](./results/correlation_heatmap.png)
 
 ---
 
@@ -310,7 +322,3 @@ Proyek ini dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](https:/
 * **GitHub:** [@nadinmalaa](https://github.com/nadinmalaa)
 * **Repository:** [agricultural-production-prediction](https://www.google.com/search?q=https://github.com/nadinmalaa/agricultural-production-prediction)
 * **Live Demo:** [agrivision-ai-nadin.streamlit.app](https://agrivision-ai-nadin.streamlit.app/)
-
-```
-
-```
