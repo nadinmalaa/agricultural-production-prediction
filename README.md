@@ -87,6 +87,8 @@ Pertanian modern semakin bergantung pada pengambilan keputusan berbasis data unt
 
 ---
 
+<a name="data-preprocessing"></a>
+
 ## ⚙️ Data Preprocessing
 
 ```text
@@ -107,6 +109,8 @@ Inverse Transform Predictions → Production (Tons)
 Seluruh transformasi fitur dan penskalaan target disimpan dalam `models/preprocessor.pkl` dan `models/target_scaler.pkl` agar proses inferensi di aplikasi web tetap konsisten dengan tahap pelatihan.
 
 ---
+
+<a name="models-architecture"></a>
 
 ## 🏗️ Models Architecture
 
@@ -291,6 +295,8 @@ agricultural-production-prediction/
 
 ---
 
+<a name="technologies-used"></a>
+
 ## 🛠️ Technologies Used
 
 ### Deep Learning & Machine Learning
@@ -340,6 +346,8 @@ agricultural-production-prediction/
 - **Dokumentasi Tools:** [PyTorch](https://pytorch.org/docs/stable/index.html) · [PyTorch-TabNet](https://github.com/dreamquark-ai/tabnet) · [Scikit-learn](https://scikit-learn.org/stable/) · [Streamlit](https://docs.streamlit.io/)
 
 ---
+
+<a name="contributors"></a>
 
 ## 👩‍💻 Contributors
 
