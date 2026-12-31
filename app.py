@@ -1124,12 +1124,106 @@ elif page == "Production Prediction":
                                 fnn_scaled = fnn(fnn_tensor).cpu().numpy()
                             fnn_preds = y_scaler.inverse_transform(fnn_scaled.reshape(-1, 1)).flatten()
 
-                            result_df = batch_df.copy()
-                            result_df["tabnet_prediction_tons"] = np.round(tb_preds, 2)
-                            result_df["fnn_prediction_tons"] = np.round(fnn_preds, 2)
-                            result_df["average_prediction_tons"] = np.round((tb_preds + fnn_preds) / 2, 2)
+                            # Gabungkan hasil prediksi di kolom PALING DEPAN (kiri)
+                            pred_cols = pd.DataFrame({
+                                "tabnet_prediction_tons": np.round(tb_preds, 2),
+                                "fnn_prediction_tons": np.round(fnn_preds, 2),
+                                "average_prediction_tons": np.round((tb_preds + fnn_preds) / 2, 2),
+                                "diff_tons": np.round(np.abs(tb_preds - fnn_preds), 2),
+                            })
+                            result_df = pd.concat([pred_cols, batch_df.reset_index(drop=True)], axis=1)
 
                         st.success("Batch prediction completed successfully!")
+
+                        # --- 1. RINGKASAN METRIK (PAKAI CLASS .stat-card SAMA SEPERTI DASHBOARD) ---
+                        st.markdown("##### Prediction Summary")
+                        m1, m2, m3, m4 = st.columns(4)
+                        summary_items = [
+                            (m1, "TOTAL RECORDS", f"{len(result_df):,}", "Uploaded CSV rows"),
+                            (m2, "AVG TABNET", f"{tb_preds.mean():,.2f}", "tons (best model)"),
+                            (m3, "AVG FNN", f"{fnn_preds.mean():,.2f}", "tons (PyTorch MLP)"),
+                            (m4, "AVG DIFFERENCE", f"{np.abs(tb_preds - fnn_preds).mean():,.2f}", "tons between models"),
+                        ]
+                        for col, label, value, note in summary_items:
+                            with col:
+                                st.markdown(f"""
+                                <div class="stat-card" style="min-height: 110px; padding: 18px 20px;">
+                                    <div class="stat-label" style="margin-bottom: 8px;">{label}</div>
+                                    <div class="stat-value" style="font-size: 26px;">{value}</div>
+                                    <div class="stat-note" style="margin-top: 6px;">{note}</div>
+                                </div>
+                                """, unsafe_allow_html=True)
+
+                        st.markdown("<div style='height:18px;'></div>", unsafe_allow_html=True)
+
+                        # --- 2. GRAFIK PERBANDINGAN HORIZONTAL (KIRI KE KANAN, SAMA SEPERTI DASHBOARD) ---
+                        st.markdown("##### TabNet vs FNN Prediction Comparison")
+                        plot_df = result_df.head(20).copy()
+                        if "crop" in plot_df.columns:
+                            labels = [f"Row {i+1} ({c})" for i, c in enumerate(plot_df["crop"])]
+                        else:
+                            labels = [f"Row {i+1}" for i in range(len(plot_df))]
+
+                        fig_batch = go.Figure(data=[
+                            go.Bar(
+                                name="FNN",
+                                x=plot_df["fnn_prediction_tons"],
+                                y=labels,
+                                orientation="h",
+                                marker=dict(color="#9CB0A1", line=dict(width=0)),
+                                text=[f"{v:,.1f}" for v in plot_df["fnn_prediction_tons"]],
+                                textposition="outside",
+                                textfont=dict(color="#1E293B", size=12),
+                                cliponaxis=False
+                            ),
+                            go.Bar(
+                                name="TabNet",
+                                x=plot_df["tabnet_prediction_tons"],
+                                y=labels,
+                                orientation="h",
+                                marker=dict(color="#1B4332", line=dict(width=0)),
+                                text=[f"{v:,.1f}" for v in plot_df["tabnet_prediction_tons"]],
+                                textposition="outside",
+                                textfont=dict(color="#1E293B", size=12),
+                                cliponaxis=False
+                            ),
+                        ])
+                        chart_height = max(300, len(plot_df) * 55 + 100)
+                        fig_batch.update_layout(
+                            barmode="group",
+                            bargap=0.35,
+                            bargroupgap=0.1,
+                            height=chart_height,
+                            margin=dict(l=20, r=65, t=40, b=35),
+                            paper_bgcolor="rgba(0,0,0,0)",
+                            plot_bgcolor="#FFFFFF",
+                            font=dict(color="#0F2F21", family="Arial", size=13),
+                            xaxis=dict(
+                                title=dict(text="Predicted Production (tons)", font=dict(color="#334155", size=13)),
+                                gridcolor="#E2ECE5",
+                                zerolinecolor="#9CB0A1",
+                                tickfont=dict(color="#334155")
+                            ),
+                            yaxis=dict(
+                                title="",
+                                autorange="reversed",
+                                gridcolor="rgba(0,0,0,0)",
+                                tickfont=dict(color="#0F2F21", size=13)
+                            ),
+                            legend=dict(
+                                orientation="h",
+                                yanchor="bottom",
+                                y=1.02,
+                                xanchor="right",
+                                x=1,
+                                bgcolor="rgba(0,0,0,0)",
+                                font=dict(color="#0F2F21", size=13)
+                            ),
+                        )
+                        st.plotly_chart(fig_batch, use_container_width=True)
+
+                        # --- 3. TABEL HASIL  ---
+                        st.markdown("##### Detailed Prediction Results")
                         st.dataframe(result_df.head(20), use_container_width=True)
 
                         st.download_button(
